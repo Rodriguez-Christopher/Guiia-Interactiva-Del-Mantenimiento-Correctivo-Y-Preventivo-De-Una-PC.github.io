@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto de Grado</title>
+
+  <style>
+    /* ===== RESET ===== */
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI', Tahoma, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0b1120;
+      overflow-x:hidden;
+    }
+
+    /* ===== FONDO ANIMADO MEJORADO ===== */
+    .bg{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:linear-gradient(135deg,#0b1120,#1e40af,#7c3aed,#0b1120);
+      background-size:400% 400%;
+      animation:gradientMove 25s ease infinite;
+    }
+
+    @keyframes gradientMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    canvas{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+    }
+
+    /* ===== EFECTO GLASSMORPHISM ===== */
+    .glass{
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    /* ===== BLOQUE BIENVENIDA MEJORADO ===== */
+    .bienvenido-wrapper{
+      padding-top: 30px;
+      padding-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 999;
+    }
+
+    .bienvenido-box{
+      width: 80%;
+      max-width: 1200px;
+      padding:50px 70px;
+      border-radius:30px;
+      background:linear-gradient(135deg, rgba(37,99,235,0.2), rgba(124,58,237,0.2));
+      backdrop-filter:blur(20px);
+      border:2px solid rgba(255,255,255,0.1);
+      box-shadow:0 30px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+      text-align:center;
+      animation:aparecerSuave 1.4s ease-out forwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bienvenido-box::before{
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.03), transparent);
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine{
+      0%{transform: translateX(-100%) translateY(-100%) rotate(45deg);}
+      100%{transform: translateX(100%) translateY(100%) rotate(45deg);}
+    }
+
+    .bienvenido{
+      font-size:4.2rem;
+      font-weight:900;
+      letter-spacing:8px;
+      background:linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom:15px;
+      position: relative;
+      z-index: 1;
+      text-shadow:0 0 30px rgba(96,165,250,0.5);
+    }
+
+    .nombre-usuario{
+      font-size:2.2rem;
+      font-weight:600;
+      color:#e0f2fe;
+      letter-spacing:3px;
+      opacity:0.95;
+      animation:aparecerSuave 1.2s ease-out forwards;
+      animation-delay:0.4s;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes aparecerSuave{
+      from{
+        opacity:0;
+        transform:translateY(30px) scale(0.95);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+      }
+    }
+
+    /* ===== NAVBAR MEJORADO ===== */
+    .navbar{
+      width: 80%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding:22px 45px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:linear-gradient(135deg, rgba(15,30,74,0.9), rgba(30,64,175,0.8));
+      backdrop-filter:blur(20px);
+      border-radius: 25px;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 998;
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+      transition: all 0.3s ease;
+    }
+
+    .navbar:hover{
+      transform: translateY(-2px);
+      box-shadow:0 25px 50px rgba(0,0,0,0.5);
+    }
+
+    .logo{
+      color:white;
+      font-size:1.3rem;
+      font-weight:bold;
+      max-width: 450px;
+      background:linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .menu{
+      list-style:none;
+      display:flex;
+      gap:28px;
+      flex-wrap: wrap;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:#e0e7ff;
+      transition:all 0.3s ease;
+      font-size: 1rem;
+      padding: 8px 16px;
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .menu a::before{
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .menu a:hover{
+      color:#fff;
+      background:rgba(96,165,250,0.1);
+    }
+
+    .menu a:hover::before{
+      width: 80%;
+    }
+
+    /* ===== HEADER MEJORADO ===== */
+    header{
+      min-height:calc(100vh - 280px);
+      padding:60px 10% 80px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+    }
+
+    .hero{
+      max-width:1200px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .hero-content{
+      animation: slideInLeft 1s ease-out;
+    }
+
+    @keyframes slideInLeft{
+      from{
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to{
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .hero-image{
+      animation: slideInRight 1s ease-out;
+    }
+
+    @keyframes slideInRight{
+      from{
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to{
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .hero img{
+      width:100%;
+      border-radius:30px;
+      box-shadow:0 30px 60px rgba(0,0,0,0.5);
+      transition: transform 0.5s ease;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .hero img:hover{
+      transform: scale(1.05) rotate(1deg);
+    }
+
+    .hero h1{
+      font-size:3.5rem;
+      line-height: 1.2;
+      background:linear-gradient(135deg, #fff, #a78bfa);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom: 10px;
+    }
+
+    .hero p{
+      margin-top:25px;
+      font-size:1.15rem;
+      opacity:0.92;
+      line-height:1.8;
+      color: #cbd5e1;
+    }
+
+    .hero button{
+      margin-top:35px;
+      padding:16px 45px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(135deg, #2563eb, #7c3aed);
+      color:white;
+      font-size:1.05rem;
+      font-weight: 600;
+      cursor:pointer;
+      transition:all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(37,99,235,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero button::before{
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .hero button:hover::before{
+      width: 300px;
+      height: 300px;
+    }
+
+    .hero button:hover{
+      background:linear-gradient(135deg, #1d4ed8, #6d28d9);
+      transform:translateY(-3px);
+      box-shadow: 0 15px 40px rgba(37,99,235,0.4);
+    }
+
+    /* ===== SECCIONES MEJORADAS ===== */
+    section{
+      padding:100px 10%;
+      background:linear-gradient(180deg, #f8fafc, #e0e7ff);
+      position: relative;
+    }
+
+    section::before{
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124,58,237,0.3), transparent);
+    }
+
+    section h2{
+      text-align:center;
+      font-size:2.8rem;
+      margin-bottom:20px;
+      background:linear-gradient(135deg, #1e3a8a, #7c3aed);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp{
+      from{
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .subtitle{
+      text-align:center;
+      max-width:950px;
+      margin:0 auto 70px;
+      color:#475569;
+      font-size:1.15rem;
+      line-height: 1.8;
+    }
+
+    /* ===== TARJETAS MEJORADAS ===== */
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:40px;
+    }
+
+    .card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 20px 50px rgba(0,0,0,0.15);
+      transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(124,58,237,0.1);
+      position: relative;
+    }
+
+    .card::before{
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed, #ec4899);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover::before{
+      transform: scaleX(1);
+    }
+
+    .card:hover{
+      transform:translateY(-15px) scale(1.02);
+      box-shadow:0 30px 70px rgba(0,0,0,0.2);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover img{
+      transform: scale(1.1);
+    }
+
+    .card-content{
+      padding:35px;
+    }
+
+    .card h3{
+      color:#1e3a8a;
+      margin-bottom:15px;
+      font-size: 1.3rem;
+    }
+
+    .card p{
+      color:#475569;
+      line-height:1.7;
+      font-size: 0.98rem;
+    }
+
+    /* ===== BANNER PRESENTACIÓN MEJORADO ===== */
+    .presentation-banner{
+      background:
+        linear-gradient(135deg, rgba(37,99,235,0.9), rgba(124,58,237,0.9)),
+        url("https://images.unsplash.com/photo-1518770660439-4636190af475");
+      background-size:cover;
+      background-position:center;
+      background-attachment: fixed;
+      padding:140px 10%;
+      text-align:center;
+      color:white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .presentation-banner::before{
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+      animation: movePattern 20s linear infinite;
+    }
+
+    @keyframes movePattern{
+      from{
+        transform: translateX(0) translateY(0);
+      }
+      to{
+        transform: translateX(100px) translateY(100px);
+      }
+    }
+
+    .presentation-banner h2{
+      font-size:3rem;
+      margin-bottom:25px;
+      position: relative;
+      z-index: 1;
+      color: white;
+      background: none;
+      -webkit-text-fill-color: white;
+    }
+
+    .presentation-banner p{
+      max-width:950px;
+      margin:auto;
+      font-size:1.2rem;
+      line-height:1.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== SECCIÓN IFRAME MEJORADA ===== */
+    .iframe-section{
+      background: linear-gradient(180deg, #e0e7ff, #f8fafc);
+      padding: 80px 10%;
+    }
+
+    .iframe-container{
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+      border: 1px solid rgba(124,58,237,0.1);
+    }
+
+    .iframe-container a{
+      display: inline-block;
+      margin-top: 20px;
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 10px 20px;
+      border-radius: 12px;
+    }
+
+    .iframe-container a:hover{
+      background: rgba(37,99,235,0.1);
+      transform: translateX(5px);
+    }
+
+    /* ===== FOOTER MEJORADO ===== */
+    footer{
+      background:linear-gradient(135deg, #0b1120, #1e293b);
+      color:#cbd5e1;
+      text-align:center;
+      padding:40px;
+      font-size:1rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:1024px){
+      .menu{
+        gap: 18px;
+      }
+      .menu a{
+        font-size: 0.9rem;
+      }
+      .logo{
+        font-size: 1.1rem;
+        max-width: 350px;
+      }
+    }
+
+    @media(max-width:900px){
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+        gap: 40px;
+      }
+      
+      .bienvenido-box{
+        width: 90%;
+        padding: 40px 30px;
+      }
+      
+      .navbar{
+        width: 90%;
+        flex-direction: column;
+        gap: 20px;
+        padding: 25px;
+      }
+      
+      .menu{
+        justify-content: center;
+      }
+      
+      .bienvenido{
+        font-size: 2.8rem;
+        letter-spacing: 4px;
+      }
+      
+      .nombre-usuario{
+        font-size: 1.6rem;
+      }
+
+      .hero h1{
+        font-size: 2.5rem;
+      }
+
+      section h2{
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- ===== BLOQUE BIENVENIDA ===== -->
+  <div class="bienvenido-wrapper">
+    <div class="bienvenido-box">
+      <h1 class="bienvenido">BIENVENIDO</h1>
+      <p id="nombreUsuario" class="nombre-usuario"></p>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">Guía interactiva del mantenimiento correctivo y preventivo para tu PC</div>
+    <ul class="menu">
+      <li><a href="Home.html">Home</a></li>
+      <li><a href="Herramientas.html">Herramientas</a></li>
+      <li><a href="Ventajas.html">Ventajas y Desventajas</a></li>
+      <li><a href="objetivo.html">Objetivos</a></li>
+      <li><a href="juegosinteractivo.html">Juegos</a></li>
+      <li><a href="conclusion.html">Conclusión</a></li>
+    </ul>
+  </nav>
+
+  <header id="home">
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Guía Interactiva para el Ensamblaje y Diagnóstico de la PC</h1>
+        <p>
+          Proyecto de grado, orientado a facilitar
+          el aprendizaje práctico del hardware de computadoras mediante recursos
+          interactivos, visuales y metodológicos.
+        </p>
+        <button onclick="ir()">Conocer más</button>
+      </div>
+      <div class="hero-image">
+        <img src="imagen1.jpg" alt="Proyecto tecnológico">
+      </div>
+    </div>
+  </header>
+
+  <section id="proyecto">
+    <h2>Mi Proyecto</h2>
+    <p class="subtitle">
+      La guía interactiva permite comprender de manera clara y práctica el
+      ensamblaje y diagnóstico de una computadora.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <img src="imagen2.jpg">
+        <div class="card-content">
+          <h3>Identificación de Componentes (Arquitectura y Compatibilidad)</h3>
+          <p>
+         En este nivel, dejas de ver piezas sueltas y empiezas a entender el ecosistema de la PC. Aprenderás a leer las especificaciones técnicas para garantizar la compatibilidad; por ejemplo, no solo sabrás qué es un socket, sino cómo identificar si un procesador es compatible con el chipset de la placa madre y si la frecuencia de la memoria RAM (DDR4 o DDR5) será aprovechada al máximo. Además, comprenderás el flujo de energía y datos, aprendiendo a identificar los carriles PCIe para evitar cuellos de botella y a distinguir los conectores de alimentación específicos para que cada componente reciba el voltaje exacto que necesita.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagen3.jpg">
+        <div class="card-content">
+          <h3>Seguridad y Herramientas (Protocolos Profesionales)</h3>
+          <p>
+         La maestría en el ensamblaje comienza con el respeto al hardware y la seguridad personal. Esta sección te enseña que herramientas como la pulsera antiestática no son opcionales, sino esenciales para evitar descargas electrostáticas (ESD) invisibles que pueden reducir la vida útil de los chips de manera silenciosa. Aprenderás el uso táctico de herramientas especializadas, como destornilladores de precisión magnetizados para evitar que los tornillos caigan en zonas peligrosas, y técnicas de organización para que cada pieza, desde el separador más pequeño hasta el cable más grueso, esté documentada y asegurada durante el proceso de montaje.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692">
+        <div class="card-content">
+          <h3>Resolución de Problemas (Metodología de Diagnóstico)</h3>
+          <p>
+         El verdadero técnico se define por su capacidad para resolver problemas bajo presión mediante un pensamiento lógico y estructurado. Aprenderás a realizar un diagnóstico sistemático, comenzando por las pruebas más simples (como el orden de encendido de la fuente de poder) hasta las más complejas, como el uso de software de diagnóstico para leer el estado S.M.A.R.T. de los discos duros y predecir fallas antes de que ocurran. La guía te entrenará para interpretar el "lenguaje de la máquina", traduciendo los códigos de pitidos de la BIOS y las luces de error en soluciones concretas, permitiéndote descartar fallas de hardware mediante la técnica de exclusión de componentes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="importancia">
+    <h2>Importancia del Proyecto</h2>
+    <p class="subtitle">
+    La importancia de este tema radica en que transforma al usuario de un consumidor pasivo a un gestor tecnológico autónomo, capaz de prolongar la vida útil de sus equipos y optimizar su inversión. En un mundo donde la computación es el pilar de la educación y el trabajo, entender el hardware permite tomar decisiones informadas, evitar gastos innecesarios en reparaciones básicas y reducir el impacto ambiental al fomentar la cultura de la actualización sobre la del desecho.
+    </p>
+  <center><img src="imagen4.jpg" style="max-width:100%; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,0.2); margin-top:30px;"></center>
+  </section>
+
+  <section id="presentacion" class="presentation-banner">
+    <h2>Presentación del Proyecto de Grado</h2>
+    <p>
+      Presentación visual que resume los objetivos,
+      desarrollo y conclusiones del proyecto.
+    </p>
+  </section>
+
+  <section class="iframe-section">
+    <div class="iframe-container">
+      <div style="position:relative;width:100%;height:0;padding-top:56.25%;">
+        <iframe loading="lazy"
+          style="position:absolute;width:100%;height:100%;top:0;left:0;border:none;border-radius:15px;"
+          src="https://www.canva.com/design/DAG93pDKOhc/hxzZkmTcjSkG_Z0FflCY1w/view?embed"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <a href="https://www.canva.com/design/DAG93pDKOhc/hxzZkmTcjSkG_Z0FflCY1w/view"
+         target="_blank" rel="noopener">
+        📊 Ver Presentación Completa →
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 · Proyecto de Grado · · Unidad Educativa Fiscal Dolores Sucre
+  </footer>
+
+  <script>
+    // Cargar nombre del usuario desde localStorage
+    window.onload = function() {
+      const nombre = localStorage.getItem("usuario");
+      console.log("Nombre recuperado:", nombre);
+      
+      if(nombre){
+        document.getElementById("nombreUsuario").textContent = nombre;
+      } else {
+        document.getElementById("nombreUsuario").textContent = "Invitado";
+      }
+    };
+
+    function ir(){
+      document.getElementById("proyecto")
+      .scrollIntoView({behavior:"smooth"});
+    }
+
+    // Sistema de partículas mejorado
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let w,h,particles=[];
+
+    function resize(){
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize",resize);
+    resize();
+
+    class Particle{
+      constructor(){
+        this.x = Math.random()*w;
+        this.y = Math.random()*h;
+        this.r = Math.random()*2.5+1;
+        this.dx = (Math.random()-0.5)*0.8;
+        this.dy = (Math.random()-0.5)*0.8;
+        this.opacity = Math.random()*0.5+0.1;
+      }
+
+      draw(){
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(147,197,253,${this.opacity})`;
+        ctx.fill();
+      }
+
+      update(){
+        this.x += this.dx;
+        this.y += this.dy;
+
+        if(this.x>w || this.x<0) this.dx *= -1;
+        if(this.y>h || this.y<0) this.dy *= -1;
+      }
+    }
+
+    for(let i=0; i<100; i++){
+      particles.push(new Particle());
+    }
+
+    function connectParticles(){
+      for(let i=0; i<particles.length; i++){
+        for(let j=i+1; j<particles.length; j++){
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+
+          if(dist < 120){
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(147,197,253,${0.15*(1-dist/120)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate(){
+      ctx.clearRect(0,0,w,h);
+      
+      particles.forEach(p=>{
+        p.update();
+        p.draw();
+      });
+
+      connectParticles();
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Efecto parallax al scroll
+    window.addEventListener('scroll', ()=>{
+      const scrolled = window.pageYOffset;
+      const parallax = document.querySelector('.bg');
+      parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+    });
+
+    // Animación de entrada para las cards
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+        }
+      });
+    }, {threshold: 0.1});
+
+    document.querySelectorAll('.card').forEach(card=>{
+      card.style.opacity = '0';
+      observer.observe(card);
+    });
+  </script>
+
+</body>
+</html>

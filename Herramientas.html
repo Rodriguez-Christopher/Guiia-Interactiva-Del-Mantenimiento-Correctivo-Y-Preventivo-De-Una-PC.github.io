@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herramientas de Mantenimiento</title>
+
+  <style>
+    /* ===== RESET ===== */
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI', Tahoma, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0b1120;
+      overflow-x:hidden;
+    }
+
+    /* ===== FONDO ANIMADO ===== */
+    .bg{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:linear-gradient(135deg,#0b1120,#1e40af,#7c3aed,#0b1120);
+      background-size:400% 400%;
+      animation:gradientMove 25s ease infinite;
+    }
+
+    @keyframes gradientMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    canvas{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+    }
+
+    /* ===== BLOQUE BIENVENIDA ===== */
+    .bienvenido-wrapper{
+      padding-top: 30px;
+      padding-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 999;
+    }
+
+    .bienvenido-box{
+      width: 80%;
+      max-width: 1200px;
+      padding:50px 70px;
+      border-radius:30px;
+      background:linear-gradient(135deg, rgba(37,99,235,0.2), rgba(124,58,237,0.2));
+      backdrop-filter:blur(20px);
+      border:2px solid rgba(255,255,255,0.1);
+      box-shadow:0 30px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+      text-align:center;
+      animation:aparecerSuave 1.4s ease-out forwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bienvenido{
+      font-size:4.2rem;
+      font-weight:900;
+      letter-spacing:8px;
+      background:linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom:15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nombre-usuario{
+      font-size:2.2rem;
+      font-weight:600;
+      color:#e0f2fe;
+      letter-spacing:3px;
+      opacity:0.95;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes aparecerSuave{
+      from{
+        opacity:0;
+        transform:translateY(30px) scale(0.95);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+      }
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar{
+      width: 80%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding:22px 45px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:linear-gradient(135deg, rgba(15,30,74,0.9), rgba(30,64,175,0.8));
+      backdrop-filter:blur(20px);
+      border-radius: 25px;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 998;
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .logo{
+      color:white;
+      font-size:1.3rem;
+      font-weight:bold;
+      max-width: 450px;
+      background:linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .menu{
+      list-style:none;
+      display:flex;
+      gap:28px;
+      flex-wrap: wrap;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:#e0e7ff;
+      transition:all 0.3s ease;
+      font-size: 1rem;
+      padding: 8px 16px;
+      border-radius: 12px;
+    }
+
+    .menu a:hover{
+      color:#fff;
+      background:rgba(96,165,250,0.1);
+    }
+
+    /* ===== HEADER HERRAMIENTAS ===== */
+    .header-tools{
+      padding: 80px 10% 60px;
+      text-align: center;
+      color: white;
+    }
+
+    .header-tools h1{
+      font-size: 3.5rem;
+      background:linear-gradient(135deg, #fff, #a78bfa);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom: 20px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .header-tools p{
+      font-size: 1.3rem;
+      color: #cbd5e1;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    @keyframes fadeInUp{
+      from{
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== SECCIONES ===== */
+    section{
+      padding: 80px 10%;
+      background: linear-gradient(180deg, #f8fafc, #e0e7ff);
+      position: relative;
+    }
+
+    section.dark{
+      background: linear-gradient(180deg, #e0e7ff, #f8fafc);
+    }
+
+    .section-title{
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 50px;
+      justify-content: center;
+    }
+
+    .section-title h2{
+      font-size: 2.8rem;
+      background:linear-gradient(135deg, #1e3a8a, #7c3aed);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .icon-badge{
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .icon-badge.preventivo{
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .icon-badge.correctivo{
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+
+    /* ===== GRID DE HERRAMIENTAS ===== */
+    .tools-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .tool-card{
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(124,58,237,0.1);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .tool-card::before{
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed, #ec4899);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .tool-card:hover::before{
+      transform: scaleX(1);
+    }
+
+    .tool-card:hover{
+      transform: translateY(-10px);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.2);
+    }
+
+    .tool-image{
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .tool-header{
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(135deg, #f8fafc, #e0e7ff);
+    }
+
+    .tool-icon{
+      width: 70px;
+      height: 70px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .tool-icon.preventivo{
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      color: #059669;
+    }
+
+    .tool-icon.correctivo{
+      background: linear-gradient(135deg, #fee2e2, #fecaca);
+      color: #dc2626;
+    }
+
+    .tool-name{
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .tool-body{
+      padding: 30px;
+    }
+
+    .tool-description{
+      color: #475569;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    .tool-uso{
+      background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+      padding: 15px 20px;
+      border-radius: 15px;
+      border-left: 4px solid #7c3aed;
+    }
+
+    .tool-uso strong{
+      color: #5b21b6;
+      font-size: 0.95rem;
+    }
+
+    .tool-uso span{
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+
+    /* ===== SECCIÓN COMPARATIVA ===== */
+    .comparison-section{
+      background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(124,58,237,0.1));
+      padding: 80px 10%;
+      margin: 60px 0;
+    }
+
+    .comparison-grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .comparison-card{
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+
+    .comparison-card h3{
+      font-size: 2rem;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .comparison-card ul{
+      list-style: none;
+    }
+
+    .comparison-card li{
+      padding: 15px 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 1.05rem;
+      color: #475569;
+      display: flex;
+      align-items: start;
+      gap: 10px;
+    }
+
+    .comparison-card li:last-child{
+      border-bottom: none;
+    }
+
+    .check-icon{
+      color: #10b981;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* ===== SECCIÓN VIDEO ===== */
+    .video-section{
+      background: linear-gradient(180deg, #f8fafc, #e0e7ff);
+      padding: 80px 10%;
+      text-align: center;
+    }
+
+    .video-section h2{
+      font-size: 2.8rem;
+      background:linear-gradient(135deg, #1e3a8a, #7c3aed);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom: 20px;
+    }
+
+    .video-section p{
+      font-size: 1.2rem;
+      color: #475569;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+
+    .video-container{
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+
+    .video-wrapper{
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 56.25%;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+
+    .video-wrapper iframe{
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: none;
+    }
+
+    .video-credit{
+      margin-top: 15px;
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+
+    .video-credit a{
+      color: #7c3aed;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .video-credit a:hover{
+      color: #5b21b6;
+    }
+
+    /* ===== FOOTER ===== */
+    footer{
+      background: linear-gradient(135deg, #0b1120, #1e293b);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 40px;
+      font-size: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:1024px){
+      .comparison-grid{
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media(max-width:900px){
+      .bienvenido-box{
+        width: 90%;
+        padding: 40px 30px;
+      }
+      
+      .navbar{
+        width: 90%;
+        flex-direction: column;
+        gap: 20px;
+        padding: 25px;
+      }
+      
+      .menu{
+        justify-content: center;
+      }
+      
+      .bienvenido{
+        font-size: 2.8rem;
+        letter-spacing: 4px;
+      }
+      
+      .nombre-usuario{
+        font-size: 1.6rem;
+      }
+
+      .header-tools h1{
+        font-size: 2.5rem;
+      }
+
+      .tools-grid{
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- ===== BLOQUE BIENVENIDA ===== -->
+  <div class="bienvenido-wrapper">
+    <div class="bienvenido-box">
+      <h1 class="bienvenido">HERRAMIENTAS</h1>
+      <p id="nombreUsuario" class="nombre-usuario"></p>
+    </div>
+  </div>
+
+ <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">Herramientas</div>
+    <ul class="menu">
+      <li><a href="Home.html">Home</a></li>
+      <li><a href="Herramientas.html">Herramientas</a></li>
+      <li><a href="Ventajas.html">Ventajas y Desventajas</a></li>
+      <li><a href="objetivo.html">Objetivos</a></li>
+      <li><a href="juegosinteractivo.html">Juegos</a></li>
+      <li><a href="conclusion.html">Conclusión</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HEADER ===== -->
+  <div class="header-tools">
+    <h1>🛠️ Herramientas de Mantenimiento de PC</h1>
+    <p>
+      Conoce las herramientas esenciales que todo técnico necesita para realizar 
+      mantenimiento preventivo y correctivo de forma profesional y segura.
+    </p>
+  </div>
+
+  <!-- ===== HERRAMIENTAS PREVENTIVAS ===== -->
+  <section>
+    <div class="section-title">
+      <div class="icon-badge preventivo">🛡️</div>
+      <h2>Herramientas Preventivas</h2>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <img src="aire.jpg" alt="Aire Comprimido" class="tool-image">
+        <div class="tool-header">
+          <div class="tool-icon preventivo">💨</div>
+          <h3 class="tool-name">Aire Comprimido</h3>
+        </div>
+        <div class="tool-body">
+          <p class="tool-description">
+            Lata de aire comprimido esencial para eliminar polvo y suciedad de ventiladores, 
+            disipadores de calor y componentes internos sin riesgo de daño físico.
+          </p>
+          <div class="tool-uso">
+            <strong>Uso:</strong> <span>Limpieza profunda de hardware, ventiladores y ranuras PCIe</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <img src="kits.jpg" alt="Destornilladores" class="tool-image">
+        <div class="tool-header">
+          <div class="tool-icon preventivo">🔧</div>
+          <h3 class="tool-name">Kit de Destornilladores</h3>
+        </div>
+        <div class="tool-body">
+          <p class="tool-description">
+            Set completo de destornilladores de precisión Phillips y Torx para abrir gabinetes, 
+            desmontar componentes y acceder a piezas internas.
+          </p>
+          <div class="tool-uso">
+            <strong>Uso:</strong> <span>Desmontaje y montaje de componentes, acceso interno al PC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <img src="pasta.jpg" alt="Pasta Térmica" class="tool-image">
+        <div class="tool-header">
+          <div class="tool-icon preventivo">🌡️</div>
+          <h3 class="tool-name">Pasta Térmica</h3>
+        </div>
+        <div class="tool-body">
+          <p class="tool-description">
+            Compuesto conductor de calor que se aplica entre el procesador y el disipador para 
+            mejorar la transferencia térmica y prevenir sobrecalentamiento.
+          </p>
+          <div class="tool-uso">
+            <strong>Uso:</strong> <span>Optimización de temperatura del procesador y GPU</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <img src="pulsera.jpg" alt="Pulsera Antiestática" class="tool-image">
+        <div class="tool-header">
+          <div class="tool-icon preventivo">⚡</div>
+          <h3 class="tool-name">Pulsera Antiestática</h3>
+        </div>
+        <div class="tool-body">
+          <p class="tool-description">
+            Dispositivo de seguridad que conecta tu cuerpo a tierra para evitar descargas 
+            electrostáticas (ESD) que pueden dañar componentes sensibles.
+          </p>
+          <div class="tool-uso">
+            <strong>Uso:</strong> <span>Protección de componentes electrónicos sensibles</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <img src="paños.jpg" alt="Paños de Microfibra" class="tool-image">
+        <div class="tool-header">
+          <div class="tool-icon preventivo">🧹</div>
+          <h3 class="tool-name">Paños de Microfibra</h3>
+        </div>
+        <div class="tool-body">
+          <p class="tool-description">
+            Telas suaves especializadas para limpiar pantallas, teclados y superficies delicadas 
+            sin rayar ni dejar pelusa. No generan estática y son reutilizables.
+          </p>
+          <div class="tool-uso">
+            <strong>Uso:</strong> <span>Limpieza de pantallas, teclados y superficies externas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <img src="software.jpg" alt="Software de Diagnóstico" class="tool-image">
+        <div class="tool-header">
+          <div class="tool-icon preventivo">💻</div>
+          <h3 class="tool-name">Software de Diagnóstico</h3>
+        </div>
+        <div class="tool-body">
+          <p class="tool-description">
+            Programas como HWMonitor, CrystalDiskInfo y CPU-Z que monitorean temperaturas, 
+            voltajes, velocidad de ventiladores y estado de discos duros.
+          </p>
+          <div class="tool-uso">
+            <strong>Uso:</strong> <span>Monitoreo preventivo del estado del sistema</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HERRAMIENTAS CORRECTIVAS ===== -->
+  <section class="dark">
+    <div class="section-title">
+      <div class="icon-badge correctivo">🔴</div>
+      <h2>Herramientas Correctivas</h2>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <img src="MultímetroDigital.jpg" alt="Multímetro Digital" class="tool-image">
+        <div class="tool-header">
+          <div class="tool-icon correctivo">📊</div>
+          <h3 class="tool-name">Multímetro Digital</h3>
+        </div>
+        <div class="tool-body">
+          <p class="tool-description">
+            Instrumento de medición que verifica voltaje, corriente y resistencia en componentes 
+            eléctricos. Esencial para diagnosticar problemas en fuentes de poder.
+          </p>
+          <div class="tool-uso">
+            <strong>Uso:</strong> <span>Diagnóstico eléctrico y verificación de voltajes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <img src="usb.jpg" alt="USB Booteable" class="tool-image">
+        <div class="tool-header">
+          <div class="tool-icon correctivo">💾</div>
+          <h3 class="tool-name">USB Booteable</h3>
+        </div>
+        <div class="tool-body">
+          <p class="tool-description">
+            Memoria USB con sistemas operativos o herramientas de recuperación (Windows, Linux, 
+            Hiren's Boot) para reinstalar el SO o rescatar archivos.
+          </p>
+          <div class="tool-uso">
+            <strong>Uso:</strong> <span>Recuperación de sistema y reinstalación de Windows</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <img src="anti.jpg" alt="Antivirus" class="tool-image">
+        <div class="tool-header">
+          <div class="tool-icon correctivo">🛡️</div>
+          <h3 class="tool-name">Antivirus/Antimalware</h3>
+        </div>
+        <div class="tool-body">
+          <p class="tool-description">
+            Software especializado como Malwarebytes, Kaspersky Rescue Disk o Windows Defender 
+            para eliminar virus, ransomware, spyware y otras amenazas.
+          </p>
+          <div class="tool-uso">
+            <strong>Uso:</strong> <span>Eliminación de malware y protección del sistema</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <img src="pinzas.jpg" alt="Pinzas de Precisión" class="tool-image">
+        <div class="tool-header">
+          <div class="tool-icon correctivo">🔬</div>
+          <h3 class="tool-name">Pinzas de Precisión</h3>
+        </div>
+        <div class="tool-body">
+          <p class="tool-description">
+            Herramientas finas para manipular componentes pequeños como jumpers, tornillos 
+            diminutos, conectores delicados y cables internos.
+          </p>
+          <div class="tool-uso">
+            <strong>Uso:</strong> <span>Manipulación de componentes pequeños y delicados</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <img src="soldadura.jpg" alt="Kit de Soldadura" class="tool-image">
+        <div class="tool-header">
+          <div class="tool-icon correctivo">⚙️</div>
+          <h3 class="tool-name">Kit de Soldadura</h3>
+        </div>
+        <div class="tool-body">
+          <p class="tool-description">
+            Equipo para reparaciones avanzadas de nivel componente en placas madre, fuentes de 
+            poder y tarjetas gráficas. Incluye soldador, estaño, flux y desoldador.
+          </p>
+          <div class="tool-uso">
+            <strong>Uso:</strong> <span>Reparación de componentes electrónicos en PCB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <img src="cables.jpg" alt="Cables de Prueba" class="tool-image">
+        <div class="tool-header">
+          <div class="tool-icon correctivo">🔌</div>
+          <h3 class="tool-name">Cables de Prueba</h3>
+        </div>
+        <div class="tool-body">
+          <p class="tool-description">
+            Set de cables SATA, power, HDMI, DisplayPort y otros conectores de repuesto para 
+            identificar si un problema es causado por un cable defectuoso.
+          </p>
+          <div class="tool-uso">
+            <strong>Uso:</strong> <span>Diagnóstico de conexiones y cables defectuosos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPARATIVA ===== -->
+  <div class="comparison-section">
+    <div class="section-title">
+      <h2>Diferencias Clave</h2>
+    </div>
+    <div class="comparison-grid">
+      <div class="comparison-card">
+        <h3><span style="color:#10b981;">🛡️</span> Mantenimiento Preventivo</h3>
+        <ul>
+          <li><span class="check-icon">✓</span> Evita problemas antes de que ocurran</li>
+          <li><span class="check-icon">✓</span> Se realiza de forma periódica programada</li>
+          <li><span class="check-icon">✓</span> Prolonga la vida útil del equipo</li>
+          <li><span class="check-icon">✓</span> Mantiene el rendimiento óptimo</li>
+          <li><span class="check-icon">✓</span> Menor costo a largo plazo</li>
+        </ul>
+      </div>
+
+      <div class="comparison-card">
+        <h3><span style="color:#ef4444;">🔴</span> Mantenimiento Correctivo</h3>
+        <ul>
+          <li><span class="check-icon">✓</span> Soluciona problemas existentes</li>
+          <li><span class="check-icon">✓</span> Se realiza cuando hay una falla</li>
+          <li><span class="check-icon">✓</span> Restaura el funcionamiento del equipo</li>
+          <li><span class="check-icon">✓</span> Requiere diagnóstico preciso</li>
+          <li><span class="check-icon">✓</span> Puede implicar reemplazo de piezas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section class="video-section">
+    <h2>🎥 Video Explicativo</h2>
+    <p>
+      En este video se explica de forma clara las herramientas de mantenimiento preventivo y correctivo para una computadora.
+    </p>
+
+    <div class="video-container">
+      <div class="video-wrapper">
+        <iframe loading="lazy"
+          src="https://www.canva.com/design/DAG_qRKncpU/JKSaYcQ3qN1qgUst3jw2sQ/watch?embed" 
+          allowfullscreen="allowfullscreen" 
+          allow="fullscreen">
+        </iframe>
+      </div>
+      <p class="video-credit">
+        <a href="https://www.canva.com/design/DAG_qRKncpU/JKSaYcQ3qN1qgUst3jw2sQ/watch?utm_content=DAG_qRKncpU&utm_campaign=designshare&utm_medium=embeds&utm_source=link" 
+           target="_blank" 
+           rel="noopener">Diseño</a> de Jeremy Mateo Mero Valeriano
+      </p>
+    </div>
+  </section>
+
+  
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    © 2026 · Proyecto Educativo de Mantenimiento de PC
+  </footer>
+
+
+</body>
+</html>

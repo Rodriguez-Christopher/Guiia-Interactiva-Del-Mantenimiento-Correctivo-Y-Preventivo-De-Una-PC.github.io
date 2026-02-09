@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conclusión del Proyecto</title>
+
+  <style>
+    /* ===== RESET ===== */
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI', Tahoma, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0b1120;
+      overflow-x:hidden;
+    }
+
+    /* ===== FONDO ANIMADO ===== */
+    .bg{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:linear-gradient(135deg,#0b1120,#1e40af,#7c3aed,#0b1120);
+      background-size:400% 400%;
+      animation:gradientMove 25s ease infinite;
+    }
+
+    @keyframes gradientMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* ===== BLOQUE BIENVENIDA ===== */
+    .bienvenido-wrapper{
+      padding-top: 30px;
+      padding-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 999;
+    }
+
+    .bienvenido-box{
+      width: 80%;
+      max-width: 1200px;
+      padding:50px 70px;
+      border-radius:30px;
+      background:linear-gradient(135deg, rgba(37,99,235,0.2), rgba(124,58,237,0.2));
+      backdrop-filter:blur(20px);
+      border:2px solid rgba(255,255,255,0.1);
+      box-shadow:0 30px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+      text-align:center;
+      animation:aparecerSuave 1.4s ease-out forwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bienvenido{
+      font-size:4.2rem;
+      font-weight:900;
+      letter-spacing:8px;
+      background:linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom:15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes aparecerSuave{
+      from{
+        opacity:0;
+        transform:translateY(30px) scale(0.95);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+      }
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar{
+      width: 80%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding:22px 45px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:linear-gradient(135deg, rgba(15,30,74,0.9), rgba(30,64,175,0.8));
+      backdrop-filter:blur(20px);
+      border-radius: 25px;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 998;
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .logo{
+      color:white;
+      font-size:1.3rem;
+      font-weight:bold;
+      max-width: 450px;
+      background:linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .menu{
+      list-style:none;
+      display:flex;
+      gap:28px;
+      flex-wrap: wrap;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:#e0e7ff;
+      transition:all 0.3s ease;
+      font-size: 1rem;
+      padding: 8px 16px;
+      border-radius: 12px;
+    }
+
+    .menu a:hover{
+      color:#fff;
+      background:rgba(96,165,250,0.1);
+    }
+
+    /* ===== HEADER CONCLUSIÓN ===== */
+    .header-conclusion{
+      padding: 80px 10% 60px;
+      text-align: center;
+      color: white;
+    }
+
+    .header-conclusion h1{
+      font-size: 3.5rem;
+      background:linear-gradient(135deg, #fff, #a78bfa);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom: 20px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .header-conclusion p{
+      font-size: 1.3rem;
+      color: #cbd5e1;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    @keyframes fadeInUp{
+      from{
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== SECCIONES ===== */
+    section{
+      padding: 80px 10%;
+      background: linear-gradient(180deg, #f8fafc, #e0e7ff);
+      position: relative;
+    }
+
+    section.dark{
+      background: linear-gradient(180deg, #e0e7ff, #f8fafc);
+    }
+
+    .section-title{
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 50px;
+      justify-content: center;
+    }
+
+    .section-title h2{
+      font-size: 2.8rem;
+      background:linear-gradient(135deg, #1e3a8a, #7c3aed);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .content-text{
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: #475569;
+      margin-bottom: 30px;
+      text-align: justify;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== HERO IMAGE ===== */
+    .hero-image{
+      width:100%;
+      max-width:900px;
+      height:450px;
+      margin:40px auto;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,0,0,0.2);
+      position:relative;
+    }
+
+    .hero-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .image-caption{
+      text-align:center;
+      color:#64748b;
+      font-size:1rem;
+      margin-top:15px;
+      font-style:italic;
+    }
+
+    /* ===== HIGHLIGHT BOX ===== */
+    .highlight-box{
+      background:linear-gradient(135deg, #ede9fe, #ddd6fe);
+      border-left:5px solid #7c3aed;
+      padding:30px 40px;
+      border-radius:20px;
+      margin:40px auto;
+      max-width: 1100px;
+      box-shadow:0 15px 40px rgba(124,58,237,0.15);
+    }
+
+    .highlight-box p{
+      margin:0;
+      font-size: 1.2rem;
+      font-style:italic;
+      color:#5b21b6;
+      line-height: 1.8;
+    }
+
+    /* ===== IMAGE GRID ===== */
+    .image-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+      gap:35px;
+      margin:50px auto;
+      max-width: 1200px;
+    }
+
+    .image-card{
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(124,58,237,0.1);
+    }
+
+    .image-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 30px 70px rgba(0,0,0,0.2);
+    }
+
+    .image-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      display:block;
+    }
+
+    .image-card-content{
+      padding:25px 30px;
+      background: linear-gradient(135deg, #f8fafc, #e0e7ff);
+    }
+
+    .image-card-title{
+      color:#1e3a8a;
+      font-size:1.3rem;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+
+    .image-card-text{
+      color:#475569;
+      font-size:1.05rem;
+      line-height:1.7;
+    }
+
+    /* ===== STATS GRID ===== */
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+      margin:50px auto;
+      max-width: 1200px;
+    }
+
+    .stat-box{
+      background: white;
+      padding:40px 30px;
+      border-radius:25px;
+      text-align:center;
+      border:1px solid rgba(124,58,237,0.1);
+      box-shadow:0 15px 40px rgba(0,0,0,0.1);
+      transition:all 0.3s ease;
+    }
+
+    .stat-box:hover{
+      transform:translateY(-8px);
+      box-shadow:0 25px 60px rgba(124,58,237,0.2);
+    }
+
+    .stat-number{
+      font-size:3rem;
+      font-weight:900;
+      background:linear-gradient(135deg,#2563eb,#7c3aed);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom:15px;
+    }
+
+    .stat-label{
+      font-size:1.05rem;
+      color:#475569;
+      line-height: 1.5;
+    }
+
+    /* ===== IDEAS/LECCIONES CARDS ===== */
+    .ideas{
+      margin-top:50px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:35px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .idea-card{
+      background: white;
+      border-radius:25px;
+      padding:35px;
+      border:1px solid rgba(124,58,237,0.1);
+      box-shadow:0 20px 50px rgba(0,0,0,0.15);
+      transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .idea-card::before{
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed, #ec4899);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .idea-card:hover::before{
+      transform: scaleX(1);
+    }
+
+    .idea-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 30px 70px rgba(0,0,0,0.2);
+    }
+
+    .idea-card h3{
+      font-size:1.5rem;
+      margin-bottom:18px;
+      color:#1e3a8a;
+      font-weight: 700;
+    }
+
+    .idea-card p{
+      font-size:1.05rem;
+      color:#475569;
+      line-height: 1.8;
+      text-align:left;
+    }
+
+    /* ===== VIDEO SECTION ===== */
+    .video-section{
+      background: linear-gradient(180deg, #f8fafc, #e0e7ff);
+      padding: 80px 10%;
+      text-align: center;
+    }
+
+    .video-section h2{
+      font-size: 2.8rem;
+      background:linear-gradient(135deg, #1e3a8a, #7c3aed);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom: 20px;
+    }
+
+    .video-section p{
+      font-size: 1.2rem;
+      color: #475569;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+
+    .video-container{
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+
+    .video-wrapper{
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 56.25%;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+
+    .video-wrapper iframe{
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: none;
+    }
+
+    .video-credit{
+      margin-top: 15px;
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+
+    .video-credit a{
+      color: #7c3aed;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .video-credit a:hover{
+      color: #5b21b6;
+    }
+
+    /* ===== FOOTER ===== */
+    footer{
+      background: linear-gradient(135deg, #0b1120, #1e293b);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 40px;
+      font-size: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:900px){
+      .bienvenido-box{
+        width: 90%;
+        padding: 40px 30px;
+      }
+      
+      .navbar{
+        width: 90%;
+        flex-direction: column;
+        gap: 20px;
+        padding: 25px;
+      }
+      
+      .menu{
+        justify-content: center;
+      }
+      
+      .bienvenido{
+        font-size: 2.8rem;
+        letter-spacing: 4px;
+      }
+
+      .header-conclusion h1{
+        font-size: 2.5rem;
+      }
+
+      .section-title h2{
+        font-size: 2.2rem;
+      }
+
+      .content-text{
+        font-size: 1.05rem;
+      }
+
+      .hero-image{
+        height:300px;
+      }
+
+      .image-card img{
+        height:180px;
+      }
+
+      .stat-number{
+        font-size:2.2rem;
+      }
+
+      .ideas{
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg"></div>
+
+  <!-- ===== BLOQUE BIENVENIDA ===== -->
+  <div class="bienvenido-wrapper">
+    <div class="bienvenido-box">
+      <h1 class="bienvenido">CONCLUSIÓN</h1>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">Conclusión del Proyecto</div>
+    <ul class="menu">
+      <li><a href="Home.html">Home</a></li>
+      <li><a href="Herramientas.html">Herramientas</a></li>
+      <li><a href="Ventajas.html">Ventajas y Desventajas</a></li>
+      <li><a href="objetivo.html">Objetivos</a></li>
+      <li><a href="juegosinteractivo.html">Juegos</a></li>
+      <li><a href="conclusion.html">Conclusión</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HEADER ===== -->
+  <div class="header-conclusion">
+    <h1>📚 Conclusión del Proyecto</h1>
+    <p>
+      Reflexiones finales sobre la importancia del mantenimiento preventivo y correctivo 
+      en la era digital actual.
+    </p>
+  </div>
+
+  <!-- ===== INTRODUCCIÓN ===== -->
+  <section>
+    <div class="hero-image">
+      <img src="mantenimiento.jpg" alt="Mantenimiento de PC">
+    </div>
+    <p class="image-caption">El mantenimiento adecuado garantiza el rendimiento óptimo de tu equipo</p>
+
+    <p class="content-text">
+      A lo largo de este proyecto se ha explorado de manera integral la importancia crítica del mantenimiento preventivo y correctivo de equipos informáticos. Más allá de ser simplemente una serie de procedimientos técnicos, el mantenimiento de PC representa una disciplina fundamental que garantiza el rendimiento óptimo, la seguridad de la información, la estabilidad operativa y la máxima durabilidad de nuestros sistemas tecnológicos.
+    </p>
+
+    <p class="content-text">
+      En la era digital actual, donde la dependencia de la tecnología es absoluta tanto en contextos educativos como profesionales y personales, comprender los principios del mantenimiento informático se ha convertido en una competencia esencial. Este proyecto ha demostrado que el conocimiento técnico adecuado no solo previene fallas costosas, sino que empodera a los usuarios para tomar decisiones informadas sobre el cuidado de sus equipos.
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        "El mantenimiento preventivo no es un gasto, es una inversión inteligente que multiplica la vida útil de tu equipo y minimiza interrupciones críticas en momentos importantes."
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== EL PROCESO DE MANTENIMIENTO ===== -->
+  <section class="dark">
+    <div class="section-title">
+      <h2>El Proceso de Mantenimiento</h2>
+    </div>
+
+    <div class="image-grid">
+      <div class="image-card">
+        <img src="limpieza-componentes.jpg" alt="Limpieza de componentes">
+        <div class="image-card-content">
+          <div class="image-card-title">🧹 Limpieza Regular</div>
+          <div class="image-card-text">
+            La acumulación de polvo reduce el rendimiento y acorta la vida útil de los componentes. Una limpieza periódica es esencial.
+          </div>
+        </div>
+      </div>
+
+      <div class="image-card">
+        <img src="diagnostico-hardware.jpg" alt="Hardware de PC">
+        <div class="image-card-content">
+          <div class="image-card-title">🔧 Diagnóstico Técnico</div>
+          <div class="image-card-text">
+            Identificar problemas tempranamente previene fallas mayores y costosas reparaciones en el futuro.
+          </div>
+        </div>
+      </div>
+
+      <div class="image-card">
+        <img src="optimizacion-software.jpg" alt="Herramientas de diagnóstico">
+        <div class="image-card-content">
+          <div class="image-card-title">💻 Optimización de Software</div>
+          <div class="image-card-text">
+            Actualizar drivers y software del sistema garantiza compatibilidad, seguridad y máximo rendimiento.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IMPACTO DEL APRENDIZAJE ===== -->
+  <section>
+    <div class="section-title">
+      <h2>Impacto del Aprendizaje Interactivo</h2>
+    </div>
+
+    <p class="content-text">
+      Mediante la implementación de recursos visuales dinámicos, explicaciones técnicas accesibles, demostraciones prácticas y actividades interactivas gamificadas, este proyecto ha facilitado la comprensión profunda de conceptos que tradicionalmente se perciben como complejos o inaccesibles. La metodología empleada transforma el aprendizaje técnico en una experiencia atractiva y memorable.
+    </p>
+
+    <p class="content-text">
+      Los usuarios han podido interactuar directamente con simulaciones de herramientas de diagnóstico, identificar componentes de hardware en entornos virtuales, resolver problemas reales mediante casos de estudio, y aplicar procedimientos de mantenimiento en escenarios controlados. Esta aproximación práctica genera confianza y habilidades transferibles al mundo real.
+    </p>
+
+    <div class="hero-image">
+      <img src="aprendizaje-tecnologico.jpg" alt="Aprendizaje tecnológico">
+    </div>
+    <p class="image-caption">El aprendizaje interactivo facilita la comprensión de conceptos técnicos complejos</p>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number">80%</div>
+        <div class="stat-label">Reducción de fallas con mantenimiento preventivo</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">3-5x</div>
+        <div class="stat-label">Mayor vida útil del equipo</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">60%</div>
+        <div class="stat-label">Ahorro en reparaciones correctivas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LECCIONES FUNDAMENTALES ===== -->
+  <section class="dark">
+    <div class="section-title">
+      <h2>Lecciones Fundamentales</h2>
+    </div>
+
+    <div class="ideas">
+      <div class="idea-card">
+        <h3>🔧 Aprendizaje Práctico y Significativo</h3>
+        <p>
+          La integración de juegos educativos, cuestionarios interactivos y ejemplos del mundo real transforma conceptos abstractos en conocimiento aplicable. El aprendizaje activo genera retención superior al 75% comparado con métodos pasivos tradicionales.
+        </p>
+      </div>
+
+      <div class="idea-card">
+        <h3>🛡️ La Prevención es Poder</h3>
+        <p>
+          Realizar mantenimiento preventivo programado no solo reduce drásticamente las fallas inesperadas, sino que optimiza el rendimiento del sistema, previene la pérdida de datos críticos y puede extender la vida útil del equipo hasta cinco veces más de lo esperado.
+        </p>
+      </div>
+
+      <div class="idea-card">
+        <h3>💡 Cultura de Uso Responsable</h3>
+        <p>
+          Comprender la arquitectura del hardware y el funcionamiento del software promueve prácticas de uso más seguras, eficientes y sostenibles. El conocimiento técnico reduce el impacto ambiental al minimizar el desperdicio tecnológico prematuro.
+        </p>
+      </div>
+
+      <div class="idea-card">
+        <h3>🎯 Diagnóstico Efectivo</h3>
+        <p>
+          Desarrollar habilidades de diagnóstico permite identificar rápidamente la raíz de los problemas, diferenciando entre fallas de hardware y software, ahorrando tiempo valioso y evitando soluciones innecesarias o costosas.
+        </p>
+      </div>
+
+      <div class="idea-card">
+        <h3>📊 Optimización de Recursos</h3>
+        <p>
+          El mantenimiento adecuado maximiza el retorno de inversión en tecnología. Un equipo bien mantenido consume menos energía, opera más rápidamente y requiere menos reemplazos de componentes, generando ahorros significativos a largo plazo.
+        </p>
+      </div>
+
+      <div class="idea-card">
+        <h3>🌐 Competencia Digital Esencial</h3>
+        <p>
+          En el siglo XXI, las habilidades de mantenimiento informático son parte fundamental de la alfabetización digital. Este conocimiento es invaluable tanto para el desarrollo profesional como para la autonomía personal en un mundo tecnológico.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HERRAMIENTAS Y MEJORES PRÁCTICAS ===== -->
+  <section>
+    <div class="section-title">
+      <h2>Herramientas y Mejores Prácticas</h2>
+    </div>
+
+    <div class="image-grid">
+      <div class="image-card">
+        <img src="herramientas-mantenimiento.jpg" alt="Herramientas de mantenimiento">
+        <div class="image-card-content">
+          <div class="image-card-title">⚙️ Herramientas Esenciales</div>
+          <div class="image-card-text">
+            Contar con las herramientas adecuadas facilita el mantenimiento y previene daños a componentes sensibles durante el proceso.
+          </div>
+        </div>
+      </div>
+
+      <div class="image-card">
+        <img src="documentacion-tecnica.jpg" alt="Documentación técnica">
+        <div class="image-card-content">
+          <div class="image-card-title">📚 Documentación</div>
+          <div class="image-card-text">
+            Mantener registros de mantenimiento ayuda a identificar patrones y planificar intervenciones futuras de manera efectiva.
+          </div>
+        </div>
+      </div>
+
+      <div class="image-card">
+        <img src="capacitacion-tecnica.jpg" alt="Capacitación técnica">
+        <div class="image-card-content">
+          <div class="image-card-title">🎓 Capacitación Continua</div>
+          <div class="image-card-text">
+            La tecnología evoluciona constantemente. Mantenerse actualizado es clave para aplicar las mejores prácticas de mantenimiento.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REFLEXIÓN FINAL ===== -->
+  <section class="dark">
+    <div class="section-title">
+      <h2>Reflexión Final</h2>
+    </div>
+
+    <p class="content-text">
+      Este proyecto educativo ha demostrado que el mantenimiento de PC no debe ser percibido como una tarea intimidante reservada exclusivamente para especialistas. Con las herramientas adecuadas, la información correcta y una metodología de aprendizaje accesible, cualquier persona puede adquirir las competencias necesarias para cuidar efectivamente sus equipos informáticos.
+    </p>
+
+    <p class="content-text">
+      El conocimiento adquirido a través de esta guía interactiva representa una inversión permanente en autonomía tecnológica. Los usuarios ahora están equipados con la capacidad de diagnosticar problemas comunes, realizar mantenimiento básico de forma segura, tomar decisiones informadas sobre actualizaciones y reparaciones, y comprender cuándo es necesario buscar asistencia profesional especializada.
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        La tecnología es más poderosa cuando la comprendemos. El mantenimiento preventivo no solo protege nuestros equipos, protege nuestro trabajo, nuestros recuerdos digitales y nuestra productividad diaria.
+      </p>
+    </div>
+
+    <p class="content-text">
+      Esperamos que este proyecto haya encendido la curiosidad por el mundo del hardware y software, y que inspire a continuar aprendiendo sobre las tecnologías que utilizamos cada día. El viaje del conocimiento técnico es continuo, y esta guía es solo el primer paso hacia una relación más consciente y productiva con nuestros sistemas informáticos.
+    </p>
+  </section>
+
+  <!-- ===== SECCIÓN VIDEO ===== -->
+  <section class="video-section">
+    <h2>🎥 Video Explicativo del Proyecto</h2>
+    <p>
+      En este video se presenta una visión completa del proyecto y sus objetivos educativos.
+    </p>
+
+    <div class="video-container">
+      <div class="video-wrapper">
+        <iframe loading="lazy"
+          src="https://www.canva.com/design/DAG_qfMos40/wNt6fBCCVU8o34FvPo_90Q/watch?embed" 
+          allowfullscreen="allowfullscreen" 
+          allow="fullscreen">
+        </iframe>
+      </div>
+      <p class="video-credit">
+        <a href="https://www.canva.com/design/DAG_qfMos40/wNt6fBCCVU8o34FvPo_90Q/watch?utm_content=DAG_qfMos40&utm_campaign=designshare&utm_medium=embeds&utm_source=link" 
+           target="_blank" 
+           rel="noopener">Diseño</a> de Christopher Gabriel Rodríguez Suárez
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    © 2026 · Proyecto Educativo de Mantenimiento de PC · Aprendizaje Interactivo para Todos
+  </footer>
+
+</body>
+</html>

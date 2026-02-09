@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Objetivos del Proyecto </title>
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', Tahoma, sans-serif;
+}
+
+html{ 
+  scroll-behavior:smooth; 
+}
+
+body{
+  background:#0b1120;
+  overflow-x:hidden;
+}
+
+/* ===== FONDO ANIMADO ===== */
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:linear-gradient(135deg,#0b1120,#1e40af,#7c3aed,#0b1120);
+  background-size:400% 400%;
+  animation:gradientMove 25s ease infinite;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+/* ===== BLOQUE BIENVENIDA ===== */
+.bienvenido-wrapper{
+  padding-top: 30px;
+  padding-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 999;
+}
+
+.bienvenido-box{
+  width: 80%;
+  max-width: 1200px;
+  padding:50px 70px;
+  border-radius:30px;
+  background:linear-gradient(135deg, rgba(37,99,235,0.2), rgba(124,58,237,0.2));
+  backdrop-filter:blur(20px);
+  border:2px solid rgba(255,255,255,0.1);
+  box-shadow:0 30px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  text-align:center;
+  animation:aparecerSuave 1.4s ease-out forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.bienvenido{
+  font-size:4.2rem;
+  font-weight:900;
+  letter-spacing:8px;
+  background:linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:15px;
+  position: relative;
+  z-index: 1;
+}
+
+.nombre-usuario{
+  font-size:2.2rem;
+  font-weight:600;
+  color:#e0f2fe;
+  letter-spacing:3px;
+  opacity:0.95;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes aparecerSuave{
+  from{
+    opacity:0;
+    transform:translateY(30px) scale(0.95);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  width: 80%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding:22px 45px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:linear-gradient(135deg, rgba(15,30,74,0.9), rgba(30,64,175,0.8));
+  backdrop-filter:blur(20px);
+  border-radius: 25px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 998;
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+.logo{
+  color:white;
+  font-size:1.3rem;
+  font-weight:bold;
+  max-width: 450px;
+  background:linear-gradient(135deg, #60a5fa, #a78bfa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.menu{
+  list-style:none;
+  display:flex;
+  gap:28px;
+  flex-wrap: wrap;
+}
+
+.menu a{
+  text-decoration:none;
+  color:#e0e7ff;
+  transition:all 0.3s ease;
+  font-size: 1rem;
+  padding: 8px 16px;
+  border-radius: 12px;
+}
+
+.menu a:hover{
+  color:#fff;
+  background:rgba(96,165,250,0.1);
+}
+
+/* ===== BANNER PRINCIPAL ===== */
+.objetivo-banner{
+  padding:80px 10% 60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  position: relative;
+  z-index: 10;
+}
+
+.objetivo-content{
+  max-width:1200px;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:60px;
+  align-items:center;
+  animation:fadeInUp 1.2s ease forwards;
+}
+
+@keyframes fadeInUp{
+  from{
+    opacity:0; 
+    transform:translateY(40px);
+  }
+  to{
+    opacity:1; 
+    transform:translateY(0);
+  }
+}
+
+.objetivo-texto h1{
+  font-size:3.5rem;
+  margin-bottom:25px;
+  background:linear-gradient(135deg, #fff, #a78bfa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.objetivo-texto p{
+  font-size:1.2rem;
+  line-height:1.8;
+  color:#cbd5e1;
+}
+
+.objetivo-imagen img{
+  width:100%;
+  border-radius:25px;
+  box-shadow:0 35px 70px rgba(0,0,0,0.6);
+}
+
+/* ===== SECCIONES ===== */
+section{
+  padding:100px 10%;
+  background: linear-gradient(180deg, #f8fafc, #e0e7ff);
+  position: relative;
+}
+
+section.dark{
+  background: linear-gradient(180deg, #e0e7ff, #f8fafc);
+}
+
+h2{
+  text-align:center;
+  font-size:2.8rem;
+  margin-bottom:30px;
+  background:linear-gradient(135deg, #1e3a8a, #7c3aed);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.subtitle{
+  text-align:center;
+  max-width:900px;
+  margin:0 auto 60px;
+  font-size:1.15rem;
+  color:#475569;
+}
+
+/* ===== BLOQUES CON BANNER ===== */
+.bloque{
+  margin-bottom:0;
+}
+
+.bloque-banner{
+  background:white;
+  padding:70px;
+  border-radius:25px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+  box-shadow:0 20px 50px rgba(0,0,0,0.15);
+  border: 1px solid rgba(124,58,237,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.bloque-banner::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #ec4899);
+}
+
+.bloque-banner img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.2);
+}
+
+.bloque-banner p{
+  font-size:1.15rem;
+  color:#1e3a8a;
+  font-weight:600;
+  margin-bottom:20px;
+}
+
+.bloque-banner ul{
+  margin-top:20px;
+  line-height:1.9;
+  font-size:1.05rem;
+  color:#475569;
+  list-style: none;
+}
+
+.bloque-banner ul li{
+  padding:10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.bloque-banner ul li:last-child{
+  border-bottom: none;
+}
+
+/* ===== CUADRO FINAL ===== */
+.cierre{
+  background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(124,58,237,0.1));
+  padding:90px 10%;
+}
+
+.cierre h2{
+  margin-bottom:60px;
+}
+
+.cierre-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:35px;
+}
+
+.cierre-card{
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(124,58,237,0.1);
+}
+
+.cierre-card:hover{
+  transform:translateY(-10px);
+  box-shadow: 0 30px 70px rgba(0,0,0,0.2);
+}
+
+.cierre-card h3{
+  color:#1e3a8a;
+  margin-bottom:20px;
+  font-size:1.5rem;
+}
+
+.cierre-card ul{
+  line-height:1.9;
+  font-size:1.05rem;
+  color:#475569;
+  list-style: none;
+}
+
+.cierre-card ul li{
+  padding:8px 0;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background: linear-gradient(135deg, #0b1120, #1e293b);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 40px;
+  font-size: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .objetivo-content,
+  .bloque-banner{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+  
+  .objetivo-imagen img,
+  .bloque-banner img{
+    max-width: 480px;
+    margin: auto;
+  }
+}
+
+@media(max-width:900px){
+  .bienvenido-box{
+    width: 90%;
+    padding: 40px 30px;
+  }
+  
+  .navbar{
+    width: 90%;
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px;
+  }
+  
+  .menu{
+    justify-content: center;
+  }
+  
+  .bienvenido{
+    font-size: 2.8rem;
+    letter-spacing: 4px;
+  }
+  
+  .nombre-usuario{
+    font-size: 1.6rem;
+  }
+
+  .objetivo-texto h1{
+    font-size: 2.5rem;
+  }
+
+  .objetivo-texto p{
+    font-size: 1rem;
+  }
+
+  h2{
+    font-size: 2rem;
+  }
+
+  .bloque-banner{
+    padding: 40px 30px;
+  }
+
+  .cierre-grid{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:480px){
+  .bienvenido{
+    font-size: 2.5rem;
+  }
+
+  .nombre-usuario{
+    font-size: 1.4rem;
+  }
+
+  .objetivo-texto h1{
+    font-size: 1.7rem;
+  }
+
+  section{
+    padding: 60px 5%;
+  }
+
+  footer{
+    font-size: 0.8rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<canvas id="particles"></canvas>
+
+<!-- ===== BLOQUE BIENVENIDA ===== -->
+<div class="bienvenido-wrapper">
+  <div class="bienvenido-box">
+    <h1 class="bienvenido">OBJETIVOS</h1>
+    <p id="nombreUsuario" class="nombre-usuario"></p>
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo">Objetivos</div>
+  <ul class="menu">
+    <li><a href="Home.html">Home</a></li>
+    <li><a href="Herramientas.html">Herramientas</a></li>
+    <li><a href="Ventajas.html">Ventajas y Desventajas</a></li>
+    <li><a href="objetivo.html">Objetivos</a></li>
+    <li><a href="juegosinteractivo.html">Juegos</a></li>
+    <li><a href="conclusion.html">Conclusión</a></li>
+  </ul>
+</nav>
+
+<!-- ===== BANNER PRINCIPAL ===== -->
+<header class="objetivo-banner">
+  <div class="objetivo-content">
+    <div class="objetivo-texto">
+      <h1>🎯 Objetivos del Proyecto</h1>
+      <p>
+       El objetivo principal de este proyecto es desarrollar una guía interactiva moderna y funcional que facilite el aprendizaje práctico sobre el ensamblaje y diagnóstico de computadoras, permitiendo al usuario aplicar la teoría mediante simulaciones y actividades reales. A través de esta herramienta, se busca que el estudiante aprenda a identificar componentes de hardware con precisión, aplicar estrictas normas de seguridad para proteger tanto su integridad como la del equipo, y desarrollar un pensamiento lógico que le permita resolver fallas técnicas de manera autónoma y eficiente.
+      </p>
+    </div>
+    <div class="objetivo-imagen">
+      <img src="imagen16.jpg" alt="Objetivos del Proyecto">
+    </div>
+  </div>
+</header>
+
+<!-- ===== OBJETIVO GENERAL ===== -->
+<section class="bloque">
+  <h2>🎯 Objetivo General</h2>
+  <div class="bloque-banner">
+    <div>
+      <p>Desarrollar una guía interactiva moderna y funcional.</p>
+      <ul>
+        <li>✓ Resolución de problemas: Capacitar al usuario para identificar y solucionar fallas comunes de manera autónoma.</li>
+        <li>✓ Optimización de recursos: Enseñar técnicas para mejorar el rendimiento del equipo y prolongar su vida útil.</li>
+        <li>✓ Soporte técnico preventivo: Fomentar el mantenimiento regular para evitar daños graves y costosos en el futuro.</li>
+        <li>✓ Actualización de conocimientos: Proporcionar información vigente sobre las últimas tendencias y componentes de hardware.</li>
+        <li>✓ Autonomía tecnológica: Reducir la dependencia de servicios técnicos externos para tareas de mantenimiento básico.</li>
+        <li>✓ Seguridad en el manejo: Garantizar que el usuario aprenda las normas de seguridad para manipular componentes electrónicos sin riesgo.</li>
+        <li>✓ Interactividad constante: Asegurar una experiencia dinámica que facilite la retención de conceptos técnicos complejos.</li>
+      </ul>
+    </div>
+    <img src="imagen18.jpg" alt="Objetivo General">
+  </div>
+</section>
+
+<!-- ===== OBJETIVOS ESPECÍFICOS ===== -->
+<section class="bloque dark">
+  <h2>📋 Objetivos Específicos</h2>
+  <div class="bloque-banner">
+    <div>
+      <ul>
+        <li>* Aprendizaje Práctico: Permite aplicar la teoría mediante simulaciones y actividades reales.</li>
+        <li>* Motivación Estudiantil: Incrementa el interés gracias a recursos interactivos y visuales.</li>
+        <li>* Accesibilidad Digital: Disponible desde cualquier dispositivo con conexión a internet.</li>
+        <li>* Desarrollo de Habilidades: Fomenta el pensamiento lógico, análisis técnico y autonomía.</li>
+        <li>* Reducción de Costos: Evita gastos innecesarios en diagnósticos básicos de hardware.</li>
+        <li>* Actualización Constante: La tecnología cambia rápidamente y exige revisión continua.</li>
+        <li>* Dependencia Tecnológica: Requiere equipos funcionales y acceso a internet.</li>
+        <li>* Limitaciones de Recursos: No todos los estudiantes disponen de hardware adecuado.</li>
+        <li>* Curva de Aprendizaje: Al inicio puede resultar complejo para el usuario.</li>
+      </ul>
+    </div>
+    <img src="imagen15.jpg" alt="Objetivos Específicos">
+  </div>
+</section>
+
+<!-- ===== CUADRO FINAL ===== -->
+<section class="cierre">
+  <h2>✨ Características y Recomendaciones</h2>
+
+  <div class="cierre-grid">
+    <div class="cierre-card">
+      <h3>🌱 Características</h3>
+      <ul>
+        <li>✓ Aprendizaje interactivo</li>
+        <li>✓ Enfoque práctico</li>
+        <li>✓ Accesibilidad educativa</li>
+        <li>✓ Actualización tecnológica</li>
+      </ul>
+    </div>
+
+    <div class="cierre-card">
+      <h3>✅ Recomendaciones</h3>
+      <ul>
+        <li>✓ Uso responsable del hardware</li>
+        <li>✓ Aplicar normas de seguridad</li>
+        <li>✓ Actualizar conocimientos</li>
+        <li>✓ Fomentar la investigación</li>
+      </ul>
+    </div>
+
+    <div class="cierre-card">
+      <h3>💡 Aportes</h3>
+      <ul>
+        <li>✓ Mejora el rendimiento académico</li>
+        <li>✓ Reduce costos de mantenimiento</li>
+        <li>✓ Promueve la autonomía tecnológica</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  © 2026 · Proyecto de Grado
+</footer>
+
+<script>
+  // Cargar nombre del usuario
+  window.onload = function() {
+    const nombre = localStorage.getItem("usuario");
+    if(nombre){
+      document.getElementById("nombreUsuario").textContent = nombre;
+    } else {
+      document.getElementById("nombreUsuario").textContent = "Invitado";
+    }
+  };
+
+  // Sistema de partículas
+  const canvas = document.getElementById("particles");
+  const ctx = canvas.getContext("2d");
+  let w, h, particles = [];
+
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+
+  class Particle{
+    constructor(){
+      this.x = Math.random() * w;
+      this.y = Math.random() * h;
+      this.vx = (Math.random() - 0.5) * 0.5;
+      this.vy = (Math.random() - 0.5) * 0.5;
+      this.r = Math.random() * 2 + 1;
+    }
+    update(){
+      this.x += this.vx;
+      this.y += this.vy;
+      if(this.x < 0 || this.x > w) this.vx *= -1;
+      if(this.y < 0 || this.y > h) this.vy *= -1;
+    }
+    draw(){
+      ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  for(let i = 0; i < 80; i++){
+    particles.push(new Particle());
+  }
+
+  function animate(){
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+
+</body>
+</html>

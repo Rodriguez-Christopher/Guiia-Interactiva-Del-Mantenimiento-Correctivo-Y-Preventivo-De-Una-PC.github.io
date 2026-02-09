@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juegos Interactivos - Aprende Mantenimiento de PC</title>
+
+  <style>
+    /* ===== RESET ===== */
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI', Tahoma, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0b1120;
+      overflow-x:hidden;
+    }
+
+    /* ===== FONDO ANIMADO ===== */
+    .bg{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:linear-gradient(135deg,#0b1120,#1e40af,#7c3aed,#0b1120);
+      background-size:400% 400%;
+      animation:gradientMove 25s ease infinite;
+    }
+
+    @keyframes gradientMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    canvas{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+    }
+
+    /* ===== BLOQUE BIENVENIDA ===== */
+    .bienvenido-wrapper{
+      padding-top: 30px;
+      padding-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 999;
+    }
+
+    .bienvenido-box{
+      width: 80%;
+      max-width: 1200px;
+      padding:50px 70px;
+      border-radius:30px;
+      background:linear-gradient(135deg, rgba(37,99,235,0.2), rgba(124,58,237,0.2));
+      backdrop-filter:blur(20px);
+      border:2px solid rgba(255,255,255,0.1);
+      box-shadow:0 30px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+      text-align:center;
+      animation:aparecerSuave 1.4s ease-out forwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bienvenido{
+      font-size:4.2rem;
+      font-weight:900;
+      letter-spacing:8px;
+      background:linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom:15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .subtitle{
+      font-size:1.4rem;
+      font-weight:600;
+      color:#e0f2fe;
+      letter-spacing:2px;
+      opacity:0.95;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes aparecerSuave{
+      from{
+        opacity:0;
+        transform:translateY(30px) scale(0.95);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+      }
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar{
+      width: 80%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding:22px 45px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:linear-gradient(135deg, rgba(15,30,74,0.9), rgba(30,64,175,0.8));
+      backdrop-filter:blur(20px);
+      border-radius: 25px;
+      margin-bottom: 60px;
+      position: relative;
+      z-index: 998;
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .logo{
+      color:white;
+      font-size:1.3rem;
+      font-weight:bold;
+      max-width: 450px;
+      background:linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .menu{
+      list-style:none;
+      display:flex;
+      gap:28px;
+      flex-wrap: wrap;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:#e0e7ff;
+      transition:all 0.3s ease;
+      font-size: 1rem;
+      padding: 8px 16px;
+      border-radius: 12px;
+    }
+
+    .menu a:hover{
+      color:#fff;
+      background:rgba(96,165,250,0.1);
+    }
+
+    /* ===== SECCIÓN DE JUEGOS ===== */
+    .games-section{
+      padding:40px 10% 90px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .game-box{
+      margin-bottom:90px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp{
+      from{
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .game-title{
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      background:linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      font-weight: 800;
+    }
+
+    .game-frame{
+      padding:20px;
+      border-radius:28px;
+      background:linear-gradient(135deg, rgba(96,165,250,0.15), rgba(167,139,250,0.15));
+      backdrop-filter:blur(10px);
+      border: 2px solid rgba(255,255,255,0.1);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .game-frame:hover{
+      transform: translateY(-5px);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.4);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .game-content{
+      background:#000;
+      border-radius:20px;
+      overflow:hidden;
+      position: relative;
+    }
+
+    .game-content::before{
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed, #ec4899);
+      z-index: 10;
+    }
+
+    /* ===== FOOTER ===== */
+    footer{
+      background: linear-gradient(135deg, #0b1120, #1e293b);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 40px;
+      font-size: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:900px){
+      .bienvenido-box{
+        width: 90%;
+        padding: 40px 30px;
+      }
+      
+      .navbar{
+        width: 90%;
+        flex-direction: column;
+        gap: 20px;
+        padding: 25px;
+      }
+      
+      .menu{
+        justify-content: center;
+      }
+      
+      .bienvenido{
+        font-size: 2.8rem;
+        letter-spacing: 4px;
+      }
+      
+      .subtitle{
+        font-size: 1.2rem;
+      }
+
+      .game-title{
+        font-size: 1.8rem;
+      }
+
+      .game-frame{
+        padding: 15px;
+      }
+    }
+
+    @media(max-width:480px){
+      .bienvenido{
+        font-size: 2.2rem;
+      }
+
+      .subtitle{
+        font-size: 1rem;
+      }
+
+      .game-title{
+        font-size: 1.5rem;
+      }
+
+      .games-section{
+        padding: 40px 5% 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<canvas id="particles"></canvas>
+
+<!-- ===== BLOQUE BIENVENIDA ===== -->
+<div class="bienvenido-wrapper">
+  <div class="bienvenido-box">
+    <h1 class="bienvenido">🎮 JUEGOS INTERACTIVOS</h1>
+    <p class="subtitle">Aprende mantenimiento de PC mientras te diviertes</p>
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo">Juegos Interactivos</div>
+  <ul class="menu">
+    <li><a href="Home.html">Home</a></li>
+    <li><a href="Herramientas.html">Herramientas</a></li>
+    <li><a href="Ventajas.html">Ventajas y Desventajas</a></li>
+    <li><a href="objetivo.html">Objetivos</a></li>
+    <li><a href="juegosinteractivo.html">Juegos</a></li>
+    <li><a href="conclusion.html">Conclusión</a></li>
+  </ul>
+</nav>
+
+<!-- ===== SECCIÓN DE JUEGOS ===== -->
+<section class="games-section">
+
+  <!-- JUEGO 1 -->
+  <div class="game-box">
+    <h2 class="game-title">🎯 Desafío 1: Conocimientos Generales</h2>
+    <div class="game-frame">
+      <div class="game-content">
+        <div style="position:relative;padding-bottom:56.25%;height:0;">
+          <iframe 
+            src="https://view.genially.com/697395e3443c304d77196b8e/embed"
+            style="position:absolute;width:100%;height:100%;top:0;left:0;"
+            frameborder="0"
+            allow="fullscreen"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUEGO 2 -->
+  <div class="game-box">
+    <h2 class="game-title">🧩 Desafío 2: Ensamblaje y Diagnóstico</h2>
+    <div class="game-frame">
+      <div class="game-content">
+        <iframe 
+          src="https://es.educaplay.com/juego/27479367-ensamblaje_y_diagnostico_de_pc.html"
+          width="100%"
+          height="600"
+          frameborder="0"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUEGO 3 -->
+  <div class="game-box">
+    <h2 class="game-title">🏆 Desafío 3: Práctica Avanzada</h2>
+    <div class="game-frame">
+      <div class="game-content">
+        <div style="position:relative;padding-bottom:56.25%;height:0;">
+          <iframe 
+            src="https://view.genially.com/69729f9be5219d856e34959c/embed"
+            style="position:absolute;width:100%;height:100%;top:0;left:0;"
+            frameborder="0"
+            allow="fullscreen"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2026 · Proyecto Educativo de Mantenimiento de PC</p>
+</footer>
+
+<script>
+  // Sistema de partículas
+  const canvas = document.getElementById("particles");
+  const ctx = canvas.getContext("2d");
+  let w, h, particles = [];
+
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+
+  class Particle{
+    constructor(){
+      this.x = Math.random() * w;
+      this.y = Math.random() * h;
+      this.vx = (Math.random() - 0.5) * 0.5;
+      this.vy = (Math.random() - 0.5) * 0.5;
+      this.r = Math.random() * 2.5 + 1;
+    }
+    update(){
+      this.x += this.vx;
+      this.y += this.vy;
+      if(this.x < 0 || this.x > w) this.vx *= -1;
+      if(this.y < 0 || this.y > h) this.vy *= -1;
+    }
+    draw(){
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  for(let i = 0; i < 80; i++){
+    particles.push(new Particle());
+  }
+
+  function animate(){
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+
+</body>
+</html>
